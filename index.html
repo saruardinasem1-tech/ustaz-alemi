@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ұстаз әлемі — Білімге бірге</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">Ұ</span>
+        <span>
+          <strong>Ұстаз әлемі</strong>
+          <small>Білімге бірге</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="#categories">Санаттар</a>
+        <a href="#materials">Материалдар</a>
+        <a href="#payment">Төлем тәртібі</a>
+        <button type="button" class="btn btn-outline" id="openAdminBtn">Әкімші бөлімі</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">5 санат • PDF + DOC • Kaspi</span>
+          <h1>Ұстаздарға арналған дайын әдістемелік материалдар</h1>
+          <p class="lead">
+            ҚМЖ, сынып сағаттары, сценарийлер мен жинақтарды бір жерден табыңыз.
+            Ыңғайлы іздеу және сүзгі арқылы қажетті файлды тез іріктеңіз.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#materials">Материалдарды қарау</a>
+            <a class="btn btn-ghost" href="#categories">Санаттарды шолу</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="mini-chips">
+            <span>ҚМЖ</span>
+            <span>Тәрбие</span>
+            <span>Сценарий</span>
+            <span>Тест</span>
+            <span>Портфолио</span>
+          </div>
+          <div class="doc-mock">
+            <strong>ОҚУ МАТЕРИАЛДАРЫ</strong>
+            <p>Дайын жоспарлар мен үлгілер — уақытыңызды үнемдеңіз.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <h2>Санаттар</h2>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="materials">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Материалдар</h2>
+            <p class="muted">Атауы бойынша іздеңіз немесе санат арқылы сүзгілеңіз.</p>
+          </div>
+          <div class="filters">
+            <input type="search" id="searchInput" placeholder="Іздеу (мысалы: ҚМЖ, тәрбие)..." />
+            <select id="categorySelect" aria-label="Санатты таңдау"></select>
+          </div>
+        </div>
+        <div class="materials-grid" id="materialsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="payment">
+      <div class="container payment-box">
+        <div>
+          <h2>Kaspi төлем тәртібі</h2>
+          <p class="muted">
+            Материалды таңдаған соң төмендегі реквизит бойынша аударым жасаңыз.
+            Төлемді әкімші растағаннан кейін файл қолжетімді болады.
+          </p>
+        </div>
+        <div class="payment-card">
+          <div><span>Алушы / Kaspi:</span> <strong id="kaspiOwner">Әкімші бөлімінде бапталады</strong></div>
+          <div><span>Телефон / Нөмір:</span> <strong id="kaspiPhone">+7 (700) 000-00-00</strong></div>
+          <small class="muted">Түсініктемеге материал атауын жазыңыз.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Ұстаз әлемі</span>
+      <span class="muted">Материалдар мен тапсырыстар осы браузерде сақталады.</span>
+    </div>
+  </footer>
+
+  <!-- Тапсырыс терезесі -->
+  <dialog class="modal" id="orderModal">
+    <form method="dialog" class="modal-card" id="orderForm">
+      <div class="modal-head">
+        <h3 id="orderTitle">Материалға тапсырыс</h3>
+        <button type="button" class="icon-btn" data-close="orderModal">✕</button>
+      </div>
+      <p class="muted" id="orderMeta"></p>
+      <label>
+        Аты-жөніңіз
+        <input type="text" name="buyerName" required placeholder="Мысалы: А. Омарова" />
+      </label>
+      <label>
+        WhatsApp немесе телефон
+        <input type="tel" name="buyerPhone" required placeholder="+7 777 000 00 00" />
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close="orderModal">Жабу</button>
+        <button type="submit" class="btn btn-primary">Тапсырыс беру</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Әкімші бөлімі -->
+  <dialog class="modal" id="adminModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>Әкімші бөлімі</h3>
+        <button type="button" class="icon-btn" data-close="adminModal">✕</button>
+      </div>
+
+      <div class="admin-grid">
+        <form id="addMaterialForm" class="admin-card">
+          <h4>Жаңа материал қосу</h4>
+          <label>
+            Атауы
+            <input type="text" name="title" required placeholder="Мысалы: 5-сынып ҚМЖ жинағы" />
+          </label>
+          <label>
+            Санат
+            <select name="category" id="adminCategorySelect"></select>
+          </label>
+          <label>
+            Бағасы (₸)
+            <input type="number" name="price" min="0" step="100" value="1500" required />
+          </label>
+          <label>
+            Пішімі
+            <select name="format">
+              <option value="PDF + DOC">PDF + DOC</option>
+              <option value="PDF">PDF</option>
+              <option value="DOC">DOC</option>
+            </select>
+          </label>
+          <label>
+            Қысқаша сипаттама
+            <textarea name="description" rows="2" placeholder="Материал не туралы?"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Қосу</button>
+        </form>
+
+        <div class="admin-card">
+          <h4>Kaspi деректері</h4>
+          <form id="kaspiForm" class="stack">
+            <label>
+              Алушы аты
+              <input type="text" name="owner" placeholder="Мысалы: Ұстаз әлемі" />
+            </label>
+            <label>
+              Kaspi нөмірі
+              <input type="text" name="phone" placeholder="+7 700 000 00 00" />
+            </label>
+            <button type="submit" class="btn btn-outline">Сақтау</button>
+          </form>
+
+          <h4 class="mt">Тапсырыстар (<span id="ordersCount">0</span>)</h4>
+          <div id="ordersList" class="orders-list"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
