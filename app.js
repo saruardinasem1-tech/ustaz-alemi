@@ -1,12 +1,3 @@
-const COURSES = [
-  { title: "Бастауыш сынып мұғаліміне", category: "Біліктілік", price: "Тегін" },
-  { title: "Орыс тілінде оқытатын сыныптарға", category: "Біліктілік", price: "Тегін" },
-  { title: "Мектеп әкімшілігіне", category: "Басқару", price: "Тегін" },
-  { title: "Тәрбие жұмысы және сынып жетекшілік", category: "Тәрбие", price: "Тегін" },
-  { title: "Аттестацияға дайындық", category: "Аттестация", price: "Тегін" },
-  { title: "Жаңартылған білім мазмұны", category: "Біліктілік", price: "Тегін" }
-];
-
 const SUBJECTS = [
   "Барлық пән",
   "Бастауыш сынып",
@@ -134,27 +125,6 @@ document.getElementById("drawer").addEventListener("click", (event) => {
   if (event.target === document.getElementById("drawer")) closeDrawer();
 });
 
-function renderCourses(query = "") {
-  const normalized = query.trim().toLowerCase();
-  const filtered = COURSES.filter((course) =>
-    !normalized || course.title.toLowerCase().includes(normalized) || course.category.toLowerCase().includes(normalized)
-  );
-  document.getElementById("courseGrid").innerHTML = filtered.map((course) => `
-    <article class="course-card">
-      <span>${course.category}</span>
-      <h3>${course.title}</h3>
-      <p>Аудио-видео сабақтар, практикалық материалдар және тестілеу.</p>
-      <strong>${course.price}</strong>
-    </article>
-  `).join("");
-}
-
-renderCourses();
-document.getElementById("courseSearchButton").addEventListener("click", () => {
-  renderCourses(document.getElementById("courseSearch").value);
-});
-document.getElementById("courseSearch").addEventListener("input", (event) => renderCourses(event.target.value));
-
 function initializeMaterialFilters() {
   const subjectFilter = document.getElementById("subjectFilter");
   const audienceFilter = document.getElementById("audienceFilter");
@@ -227,15 +197,6 @@ renderKaspi();
 document.getElementById("authForm").addEventListener("submit", (event) => {
   event.preventDefault();
   alert("Кіру деректері қабылданды.");
-});
-
-document.getElementById("quizForm").addEventListener("submit", (event) => {
-  event.preventEvent?.();
-  event.preventDefault();
-  const answer = new FormData(event.target).get("answer");
-  document.getElementById("quizResult").textContent = answer
-    ? (answer === "3" ? "Дұрыс жауап!" : "Қайта байқап көріңіз.")
-    : "Жауап нұсқасын таңдаңыз.";
 });
 
 async function sha256(text) {
