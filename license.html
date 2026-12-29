@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ұйымдық лицензия — Ұстаз әлемі</title>
+  <style>
+    :root { --ink:#10244f; --blue:#2563eb; --line:#dfe6f2; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eef3fa; color:var(--ink); font-family:Arial, "Segoe UI", sans-serif; }
+    .toolbar { position:sticky; top:0; z-index:2; background:#fff; border-bottom:1px solid var(--line); }
+    .toolbar-inner { max-width:880px; height:64px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:0 20px; }
+    .toolbar a { color:var(--blue); text-decoration:none; font-weight:700; }
+    .toolbar button { border:0; border-radius:10px; background:var(--blue); color:#fff; height:42px; padding:0 16px; font-weight:700; cursor:pointer; }
+    .page { max-width:880px; margin:24px auto; background:#fff; border:1px solid var(--line); border-radius:18px; padding:48px 64px; box-shadow:0 10px 35px rgba(31,57,100,.08); }
+    .head { display:grid; grid-template-columns:1fr auto; gap:20px; align-items:start; border-bottom:2px solid var(--ink); padding-bottom:24px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .mark { width:48px; height:48px; display:grid; place-items:center; border:5px solid #4a82ee; border-right-width:9px; border-radius:12px 3px 12px 3px; color:#2457c5; font-size:34px; font-weight:900; transform:skew(-7deg); }
+    .brand b { display:block; font-size:23px; } .brand small { color:#69758a; }
+    .license-no { text-align:right; color:#69758a; }
+    .license-no strong { display:block; color:var(--ink); font-size:18px; }
+    h1 { text-align:center; margin:32px 0 8px; font-size:34px; text-transform:uppercase; }
+    .subtitle { text-align:center; color:#69758a; margin:0 0 28px; }
+    .notice { border:1px solid #f2d9a0; background:#fffaf0; border-radius:12px; padding:14px 16px; color:#765b1e; }
+    h2 { margin-top:28px; font-size:18px; }
+    p, li { line-height:1.55; }
+    .dates { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:24px 0; }
+    .date-box { border:1px solid var(--line); border-radius:12px; padding:14px; }
+    .date-box small { color:#69758a; display:block; } .date-box strong { display:block; margin-top:6px; }
+    .signatures { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:42px; }
+    .signatures div { border-top:1px solid var(--ink); padding-top:8px; }
+    @media(max-width:640px) {
+      .page { margin:0; border-radius:0; border-left:0; border-right:0; padding:28px 20px 44px; }
+      .head { grid-template-columns:1fr; }
+      .license-no { text-align:left; }
+      h1 { font-size:27px; }
+      .dates,.signatures { grid-template-columns:1fr; }
+    }
+    @media print {
+      .toolbar { display:none; } body { background:#fff; }
+      .page { max-width:none; margin:0; border:0; border-radius:0; box-shadow:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <a href="index.html">← Ұстаз әлеміне оралу</a>
+      <button type="button" onclick="window.print()">PDF / Басып шығару</button>
+    </div>
+  </div>
+  <main class="page">
+    <header class="head">
+      <div class="brand">
+        <span class="mark">U</span>
+        <span><b>Ұстаз әлемі</b><small>ҒЫЛЫМИ-ӘДІСТЕМЕЛІК ОРТАЛЫҒЫ</small></span>
+      </div>
+      <div class="license-no">Лицензия нөмірі<strong>UT-2026-001</strong></div>
+    </header>
+    <h1>Ұйымдық лицензия</h1>
+    <p class="subtitle">«Ұстаз әлемі» атауы және платформасын пайдалану құқығы туралы</p>
+    <div class="notice">Бұл құжат ұйымдастырушылық қызметті пайдалануға арналған үлгілік лицензия. Заңды күші бар ұйымдық лицензияны тиісті өкілдің қолы мен мөрі арқылы рәсімдеу қажет.</div>
+
+    <h2>1. Лицензиар және лицензия берілетін ұйым</h2>
+    <p>«Ұстаз әлемі» ҒЫЛЫМИ-ӘДІСТЕМЕЛІК ОРТАЛЫҒЫ платформаның брендін, интерфейсін және өз контентін ұйымдастырушылық мақсатта пайдалану құқықтарын осы құжат негізінде береді.</p>
+
+    <div class="dates">
+      <div class="date-box"><small>Күшіне енеді</small><strong>29 желтоқсан 2026 ж.</strong></div>
+      <div class="date-box"><small>Жарамдылық мерзімі</small><strong>29 желтоқсан 2027 ж.</strong></div>
+    </div>
+
+    <h2>2. Берілетін құқықтар</h2>
+    <ul>
+      <li>«Ұстаз әлемі» брендін және логотипін ұйымның қызметтерін ұсыну үшін пайдалану.</li>
+      <li>Курстар, олимпиадалар, тесттер, материалдар және іс-шаралар жариялау.</li>
+      <li>Платформадағы ұйымдастырушылық деректер мен қатысушылар тізімін басқару.</li>
+      <li>Авторлық құқыққа және үшінші тараптарға тиісті контентті жариялау.</li>
+    </ul>
+
+    <h2>3. Міндеттер мен шектеулер</h2>
+    <ul>
+      <li>Жалған ақпарат, заңсыз контент және пайдаланушылардың рұқсатсыз деректері жарияланбайды.</li>
+      <li>Бренд элементтері мен сертификат үлгілері рұқсатсыз өзгертілмейді.</li>
+      <li>Құқықтар үшінші тұлғаға лицензияланбайды немесе берілмейді.</li>
+      <li>Лицензия мемлекеттік біліктілік немесе аттестациялық рұқсатты алмастырмайды.</li>
+    </ul>
+
+    <h2>4. Жауапкершілік</h2>
+    <p>Тараптар өз контенттері мен ұйымдастырушылық шешімдері үшін жауапты болады. Лицензиялық шарттарды бұзған жағдайда құқықтар Қазақстан Республикасының қолданыстағы заңнамасына сәйкес тоқтатылуы мүмкін.</p>
+
+    <div class="signatures">
+      <div>Лицензиар өкілі: ____________________</div>
+      <div>Басшы: ______________________________</div>
+    </div>
+  </main>
+</body>
+</html>
