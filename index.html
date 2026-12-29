@@ -128,11 +128,31 @@
   </dialog>
 
   <!-- Әкімші бөлімі -->
+  <dialog class="modal" id="loginModal">
+    <form class="modal-card" id="loginForm">
+      <div class="modal-head">
+        <h3>Әкімшіге кіру</h3>
+        <button type="button" class="icon-btn" data-close="loginModal">✕</button>
+      </div>
+      <label>
+        Құпиясөз
+        <input type="password" id="adminPassword" autocomplete="current-password" required />
+      </label>
+      <p class="error-text" id="loginError" role="alert"></p>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary">Кіру</button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog class="modal" id="adminModal">
     <div class="modal-card modal-wide">
       <div class="modal-head">
         <h3>Әкімші бөлімі</h3>
-        <button type="button" class="icon-btn" data-close="adminModal">✕</button>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="logoutAdminBtn">Шығу</button>
+          <button type="button" class="icon-btn" data-close="adminModal">✕</button>
+        </div>
       </div>
 
       <div class="admin-grid">

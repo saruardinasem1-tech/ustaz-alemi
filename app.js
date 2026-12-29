@@ -44,8 +44,12 @@ const DEFAULT_MATERIALS = [
 const STORAGE_KEYS = {
   materials: "ustaz_materials_v1",
   orders: "ustaz_orders_v1",
-  kaspi: "ustaz_kaspi_v1"
+  kaspi: "ustaz_kaspi_v1",
+  adminSession: "ustaz_admin_session_v1"
 };
+
+const ADMIN_PASSWORD_HASH = "836f6cc034b34c72c2261454a350659b7930f19512035ed3ab78d53a945e487e";
+const ADMIN_SESSION_VALUE = "authenticated";
 
 function loadState(key, fallback) {
   try {
@@ -212,8 +216,44 @@ document.getElementById("orderForm").addEventListener("submit", (e) => {
 });
 
 document.getElementById("openAdminBtn").addEventListener("click", () => {
+  if (sessionStorage.getItem(STORAGE_KEYS.adminSession) === ADMIN_SESSION_VALUE) {
+    openAdminPanel();
+  } else {
+    document.getElementById("loginError").textContent = "";
+    document.getElementById("loginModal").showModal();
+  }
+});
+
+async function sha256(text) {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function openAdminPanel() {
   renderOrders();
   document.getElementById("adminModal").showModal();
+}
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const password = document.getElementById("adminPassword").value;
+  const hash = await sha256(password);
+  if (hash === ADMIN_PASSWORD_HASH) {
+    sessionStorage.setItem(STORAGE_KEYS.adminSession, ADMIN_SESSION_VALUE);
+    document.getElementById("loginModal").close();
+    e.target.reset();
+    openAdminPanel();
+  } else {
+    document.getElementById("loginError").textContent = "Құпиясөз қате.";
+  }
+});
+
+document.getElementById("logoutAdminBtn").addEventListener("click", () => {
+  sessionStorage.removeItem(STORAGE_KEYS.adminSession);
+  document.getElementById("adminModal").close();
 });
 
 document.getElementById("addMaterialForm").addEventListener("submit", (e) => {
