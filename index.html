@@ -66,7 +66,7 @@
               <span class="service-icon green">▤</span>
               <span><strong>Аттестацияға дайындық</strong><small>Педагогтердің білімін бағалауға онлайн дайындық</small></span>
             </button>
-            <button class="service-card" data-view="courses">
+            <button class="service-card" data-view="materials">
               <span class="service-icon lime">▧</span>
               <span><strong>Материалдар</strong><small>Оқу-әдістемелік материалдар</small></span>
             </button>
@@ -157,6 +157,32 @@
       </div>
     </section>
 
+    <section class="view inner-view" data-view-panel="materials">
+      <div class="container">
+        <div class="inner-hero">
+          <span class="eyebrow">ПӘНДЕР БОЙЫНША ОҚУ-ӘДІСТЕМЕЛІК ҚОР</span>
+          <h1>Әр пәнге арналған материалдар</h1>
+          <p>Бастауыштан жоғары сыныптарға дейінгі сабақ жоспарлары, тапсырмалар, бағалау үлгілері және мұғалімге арналған ресурстар.</p>
+        </div>
+        <div class="catalog-filters">
+          <input id="materialSearch" type="search" placeholder="Материалды немесе тақырыпты іздеу" aria-label="Материал іздеу" />
+          <select id="subjectFilter" aria-label="Пәнді таңдау"></select>
+          <select id="audienceFilter" aria-label="Сынып немесе аудиторияны таңдау"></select>
+        </div>
+        <p class="catalog-count" id="materialResultsCount"></p>
+        <div class="materials-grid" id="materialsGrid"></div>
+        <p class="catalog-note">Каталогтағы бастапқы жазбалар — үлгі материалдар. Нақты файлдар мен мазмұнды әкімші өз материалдарының сілтемесін қосып жариялайды.</p>
+        <section class="payment-panel">
+          <div>
+            <span class="eyebrow">ТӨЛЕМ ТӘРТІБІ</span>
+            <h2>Kaspi арқылы төлеу</h2>
+            <p>Материалға тапсырыс бергеннен кейін төлемді әкімші көрсеткен деректер бойынша жасаңыз.</p>
+          </div>
+          <div class="payment-details" id="publicKaspiDetails"></div>
+        </section>
+      </div>
+    </section>
+
     <section class="view inner-view" data-view-panel="community">
       <div class="container">
         <div class="inner-hero">
@@ -207,7 +233,7 @@
 
   <nav class="bottom-nav" aria-label="Негізгі навигация">
     <button data-view="menu"><span class="nav-icon">☰</span><span>Меню</span></button>
-    <button data-view="community"><span class="nav-icon">◇</span><span>ЖИІ көмегі</span></button>
+    <button data-view="materials"><span class="nav-icon">▤</span><span>Материал</span></button>
     <button data-view="community"><span class="nav-icon">♧</span><span>Қауымдастық</span></button>
     <button data-view="account"><span class="nav-icon">○</span><span>Кабинет</span></button>
   </nav>
@@ -228,6 +254,7 @@
         <button data-view="community"><span>♜</span>Олимпиадалар</button>
         <button data-view="courses"><span>▱</span>Менің курстарым</button>
         <button data-view="courses"><span>▤</span>Дайын ҚМЖ</button>
+        <button data-view="materials"><span>▧</span>Пән материалдары</button>
         <button data-view="courses"><span>▧</span>Менің материалдарым</button>
         <button data-view="community"><span>▶</span>Менің іс-шараларым</button>
         <button data-view="community"><span>▣</span>Менің байқауларым</button>
@@ -257,11 +284,23 @@
         <form id="addMaterialForm" class="admin-card">
           <h4>Жаңа материал қосу</h4>
           <label>Атауы<input name="title" required /></label>
-          <label>Санат<select name="category"><option>ҚМЖ және сабақ жоспары</option><option>Тәрбие сағаттары</option><option>Сценарийлер</option><option>Тесттер</option><option>Портфолио</option></select></label>
+          <label>Пән
+            <select name="subject" id="adminSubjectSelect"></select>
+          </label>
+          <label>Сынып / аудитория<input name="audience" placeholder="Мысалы: 5-сынып, мұғалімдер" required /></label>
           <label>Бағасы (₸)<input name="price" type="number" min="0" value="1500" required /></label>
           <label>Пішімі<select name="format"><option>PDF + DOC</option><option>PDF</option><option>DOC</option></select></label>
           <label>Сипаттамасы<textarea name="description" rows="3"></textarea></label>
+          <label>Файл сілтемесі (міндетті емес)<input name="downloadUrl" type="url" placeholder="https://..." /></label>
           <button type="submit" class="primary-button">Қосу</button>
+        </form>
+        <form id="kaspiForm" class="admin-card">
+          <h4>Kaspi төлем деректері</h4>
+          <p class="muted">Сайтта сатып алушыларға көрсетілетін алушы және төлем мәліметтері.</p>
+          <label>Алушының аты<input name="owner" placeholder="Мысалы: Аты-жөні немесе ұйым атауы" required /></label>
+          <label>Kaspi нөмірі<input name="phone" type="tel" placeholder="+7 7XX XXX XX XX" required /></label>
+          <label>Kaspi төлем сілтемесі (міндетті емес)<input name="link" type="url" placeholder="https://..." /></label>
+          <button type="submit" class="primary-button">Kaspi деректерін сақтау</button>
         </form>
         <div class="admin-card">
           <h4>Жалпы деректер</h4>
@@ -271,6 +310,17 @@
         </div>
       </div>
     </div>
+  </dialog>
+
+  <dialog class="modal" id="orderModal">
+    <form class="modal-card" id="orderForm">
+      <div class="modal-head"><h3>Материалға тапсырыс</h3><button type="button" class="icon-button" data-close="orderModal">×</button></div>
+      <p id="orderMaterialDetails" class="muted"></p>
+      <label>Аты-жөніңіз<input name="buyerName" autocomplete="name" required /></label>
+      <label>Телефон нөміріңіз<input name="buyerPhone" type="tel" autocomplete="tel" required placeholder="+7 7XX XXX XX XX" /></label>
+      <p class="muted">Тапсырыс осы құрылғыда сақталады. Төлемді тек әкімші Kaspi деректерін жариялағаннан кейін жасаңыз.</p>
+      <button class="primary-button" type="submit">Тапсырысты сақтау</button>
+    </form>
   </dialog>
 
   <footer class="footer">
