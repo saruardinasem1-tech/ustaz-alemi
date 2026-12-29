@@ -3,209 +3,290 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ұстаз әлемі — Білімге бірге</title>
+  <meta name="theme-color" content="#ffffff" />
+  <title>USTAZ TІLEGІ — Ұстаздарға арналған портал</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-badge">Ұ</span>
-        <span>
-          <strong>Ұстаз әлемі</strong>
-          <small>Білімге бірге</small>
-        </span>
-      </a>
-      <nav class="nav">
-        <a href="#categories">Санаттар</a>
-        <a href="#materials">Материалдар</a>
-        <a href="#payment">Төлем тәртібі</a>
-        <button type="button" class="btn btn-outline" id="openAdminBtn">Әкімші бөлімі</button>
-      </nav>
+      <button class="icon-button menu-button" id="openMenu" aria-label="Мәзірді ашу">
+        <span></span><span></span><span></span>
+      </button>
+      <button class="brand" data-view="home" aria-label="Басты бет">
+        <span class="brand-mark">U</span>
+        <span class="brand-name">USTAZ TІLEGІ</span>
+      </button>
+      <button class="primary-header-button" data-view="courses">Кіріспе</button>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="pill">5 санат • PDF + DOC • Kaspi</span>
-          <h1>Ұстаздарға арналған дайын әдістемелік материалдар</h1>
-          <p class="lead">
-            ҚМЖ, сынып сағаттары, сценарийлер мен жинақтарды бір жерден табыңыз.
-            Ыңғайлы іздеу және сүзгі арқылы қажетті файлды тез іріктеңіз.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#materials">Материалдарды қарау</a>
-            <a class="btn btn-ghost" href="#categories">Санаттарды шолу</a>
+  <main>
+    <section class="view active" data-view-panel="home">
+      <section class="hero">
+        <div class="container">
+          <h1><span>«USTAZ TІLEGІ»</span> — 300 000 АСТАМ КӘСІБИ ПЕДАГОГТАР ҚАУЫМДАСТЫҒЫ</h1>
+          <p>Порталда педагогтар бір-бірімен шәкірт тәліміне алмасуына барлық жол ашық: курстар, семинарлар, ашық сабақтар жинағы, жаңалықтар, олимпиадалар және 350 000 астам материалдар базасы жиналған.</p>
+          <article class="about-card">
+            <div class="about-copy">
+              <strong class="about-title">«Ustaz tilegi»</strong>
+              <p>Республикалық ғылыми — әдістемелік орталық білім беру қызметтері ҚР Оқу-ағарту министрлігінің №95 бұйрығына сәйкес жүзеге асырады</p>
+              <button class="outline-button" data-view="courses">Орталық туралы <span>→</span></button>
+            </div>
+            <div class="about-art" aria-hidden="true">
+              <span class="art-person">U</span>
+              <span class="art-grid"></span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">БІЗДІҢ ҚЫЗМЕТТЕР</span>
+              <h2>Білім мен кәсіби дамуға жол ашыңыз</h2>
+            </div>
+          </div>
+          <div class="service-grid">
+            <button class="service-card" data-view="courses">
+              <span class="service-icon mint">▰</span>
+              <span><strong>Біліктілік арттыру курсы</strong><small>Курстар министрлікке келістіген, аттестацияға жарамды</small></span>
+            </button>
+            <button class="service-card" data-view="community">
+              <span class="service-icon aqua">♜</span>
+              <span><strong>Зияткерлік олимпиада</strong><small>10% пайыз бонусты ұтып алыңыз. Тәтті жеңіс үшін шығыңыз</small></span>
+            </button>
+            <button class="service-card" data-view="courses">
+              <span class="service-icon pink">▣</span>
+              <span><strong>Дайын ҚМЖ</strong><small>ҚР Білім және Ғылым министрлігінің стандартымен жасалған</small></span>
+            </button>
+            <button class="service-card" data-view="courses">
+              <span class="service-icon green">▤</span>
+              <span><strong>Аттестацияға дайындық</strong><small>Педагогтердің білімін бағалауға онлайн дайындық</small></span>
+            </button>
+            <button class="service-card" data-view="courses">
+              <span class="service-icon lime">▧</span>
+              <span><strong>Материалдар</strong><small>Оқу-әдістемелік материалдар</small></span>
+            </button>
+            <button class="service-card" data-view="community">
+              <span class="service-icon rose">▶</span>
+              <span><strong>Іс-шаралар</strong><small>Педагогтарға арналған семинарлар мен конференциялар</small></span>
+            </button>
           </div>
         </div>
-        <div class="hero-card">
-          <div class="mini-chips">
-            <span>ҚМЖ</span>
-            <span>Тәрбие</span>
-            <span>Сценарий</span>
-            <span>Тест</span>
-            <span>Портфолио</span>
+      </section>
+
+      <section class="section section-tint">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">ЖАҢАҒЫ ҚҰЗЫРЕТТІЛІКТЕР</span>
+              <h2>Кәсіби даму бағыттары</h2>
+            </div>
           </div>
-          <div class="doc-mock">
-            <strong>ОҚУ МАТЕРИАЛДАРЫ</strong>
-            <p>Дайын жоспарлар мен үлгілер — уақытыңызды үнемдеңіз.</p>
+          <div class="feature-grid">
+            <button class="feature-card" data-view="courses">
+              <span class="feature-icon blue">◈</span>
+              <span><strong>Біліктілік арттыру курстары</strong><small>Курстарды өтуге және сертификат алуға дайындалу</small></span>
+            </button>
+            <button class="feature-card" data-view="community">
+              <span class="feature-icon cyan">♛</span>
+              <span><strong>Республикалық байқаулар</strong><small>Муғалімдерге арналған байқау және марапаттар</small></span>
+            </button>
+            <button class="feature-card" data-view="community">
+              <span class="feature-icon violet">◆</span>
+              <span><strong>Білім турнирі</strong><small>10 минутта марапатты жүктеп алуды бастау</small></span>
+            </button>
+            <button class="feature-card" data-view="courses">
+              <span class="feature-icon sky">▤</span>
+              <span><strong>Тегін сертификат алу нұсқаулығы</strong><small>Сайтта материал жариялап тегін сертификат алыңыз</small></span>
+            </button>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section class="section quiz-section">
+        <div class="container">
+          <h2>Аттестацияда (ПББ) келетін сұрақтармен ТЕСТКЕ ДАЙЫНДАЛЫҢЫЗ!</h2>
+          <article class="quiz-card">
+            <div class="quiz-heading">
+              <span class="check-icon">✓</span>
+              <div>
+                <strong>Ұлттық тестілеу орталығының тақырыптары бойынша жасалған</strong>
+                <div class="question-preview">
+                  <div class="subject-label">Оқыту әдістемесі</div>
+                  <p><b>СҰРАҚ №9</b></p>
+                  <p>Баланың бақылау жүйіліп зерттеу арқылы, ерекше жағдайларда жұмыс істеу тәсілін өзгертуге және тағы да ...</p>
+                  <div class="option-row"><span>7 жас</span><span>6 жас</span><span>5 жас</span></div>
+                </div>
+              </div>
+            </div>
+            <button class="primary-button" data-view="quiz">Үлгісін көру</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section course-rating">
+        <div class="container">
+          <h2>Курстарға қатысу реттілігі</h2>
+          <div class="steps">
+            <article><span>1</span><p>Өзіңізге ұнаған курска тіркеліңіз!</p></article>
+            <article><span>2</span><p>Курска қатысып, материалдармен танысыңыз!</p></article>
+            <article><span>3</span><p>Тестілеуден өтіңіз!</p></article>
+            <article class="wide"><span>4</span><p>Курс сертификатын жүктеп алыңыз</p></article>
+          </div>
+          <button class="primary-button" data-view="courses">Курстар тізімін көру</button>
+        </div>
+      </section>
     </section>
 
-    <section class="section" id="categories">
+    <section class="view inner-view" data-view-panel="courses">
       <div class="container">
-        <h2>Санаттар</h2>
-        <div class="category-grid" id="categoryGrid"></div>
+        <div class="inner-hero">
+          <span class="eyebrow">БІЛІКТІЛІК АРТТЫРУ</span>
+          <h1>Курстар тізімі</h1>
+          <p>Өзіңізге қажетті бағытты таңдаңыз және оқуды бастаңыз.</p>
+        </div>
+        <div class="search-panel">
+          <input id="courseSearch" type="search" placeholder="Курс атауын іздеу" />
+          <button id="courseSearchButton">Іздеу</button>
+        </div>
+        <div class="course-grid" id="courseGrid"></div>
       </div>
     </section>
 
-    <section class="section section-alt" id="materials">
+    <section class="view inner-view" data-view-panel="community">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Материалдар</h2>
-            <p class="muted">Атауы бойынша іздеңіз немесе санат арқылы сүзгілеңіз.</p>
-          </div>
-          <div class="filters">
-            <input type="search" id="searchInput" placeholder="Іздеу (мысалы: ҚМЖ, тәрбие)..." />
-            <select id="categorySelect" aria-label="Санатты таңдау"></select>
-          </div>
+        <div class="inner-hero">
+          <span class="eyebrow">ҚАУЫМДАСТЫҚ</span>
+          <h1>Біздің жаңалықтар</h1>
         </div>
-        <div class="materials-grid" id="materialsGrid"></div>
+        <div class="community-grid">
+          <article><span class="community-icon">▶</span><div><strong>Іс-шаралар</strong><p>Педагогтарға арналған семинарлар мен конференциялар</p></div></article>
+          <article><span class="community-icon">◉</span><div><strong>Республикалық байқаулар</strong><p>Мұғалімдер, тәрбиешілер және оқушыларға арналған байқаулар</p></div></article>
+          <article><span class="community-icon">◆</span><div><strong>Блиц-турнир</strong><p>10 минутта марапатты жүктеп алуға қатысыңыз</p></div></article>
+          <article><span class="community-icon">▣</span><div><strong>Тегін сертификат алу</strong><p>Сайтта материал жариялап тегін сертификат, алғыс хат, құмет грамотасын алыңыз</p></div></article>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="payment">
-      <div class="container payment-box">
-        <div>
-          <h2>Kaspi төлем тәртібі</h2>
-          <p class="muted">
-            Материалды таңдаған соң төмендегі реквизит бойынша аударым жасаңыз.
-            Төлемді әкімші растағаннан кейін файл қолжетімді болады.
-          </p>
+    <section class="view inner-view" data-view-panel="account">
+      <div class="container">
+        <div class="inner-hero">
+          <span class="eyebrow">ЖЕКЕ КАБИНЕТ</span>
+          <h1>Кабинетке кіру</h1>
         </div>
-        <div class="payment-card">
-          <div><span>Алушы / Kaspi:</span> <strong id="kaspiOwner">Әкімші бөлімінде бапталады</strong></div>
-          <div><span>Телефон / Нөмір:</span> <strong id="kaspiPhone">+7 (700) 000-00-00</strong></div>
-          <small class="muted">Түсініктемеге материал атауын жазыңыз.</small>
+        <form class="auth-card" id="authForm">
+          <label>Телефон немесе email<input type="text" required placeholder="+7 (__) ___-__-__" /></label>
+          <label>Құпиясөз<input type="password" required placeholder="••••••••" /></label>
+          <button type="submit" class="primary-button">Кіру</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="view inner-view" data-view-panel="quiz">
+      <div class="container">
+        <div class="inner-hero">
+          <span class="eyebrow">ОНЛАЙН ТЕСТ</span>
+          <h1>Аттестацияға дайындық</h1>
         </div>
+        <form class="quiz-card quiz-full" id="quizForm">
+          <p><b>СҰРАҚ №1</b></p>
+          <h3>Баланың бақылау жүйісін өзгертуге әсер ететін факторды белгілеңіз.</h3>
+          <label class="radio-option"><input type="radio" name="answer" value="1" /> Әлеуметтік орта</label>
+          <label class="radio-option"><input type="radio" name="answer" value="2" /> Жеке тәжірибе</label>
+          <label class="radio-option"><input type="radio" name="answer" value="3" /> Барлық жауап дұрыс</label>
+          <button type="submit" class="primary-button">Тексеру</button>
+          <p id="quizResult"></p>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© <span id="year"></span> Ұстаз әлемі</span>
-      <span class="muted">Материалдар мен тапсырыстар осы браузерде сақталады.</span>
+  <nav class="bottom-nav" aria-label="Негізгі навигация">
+    <button data-view="menu"><span class="nav-icon">☰</span><span>Меню</span></button>
+    <button data-view="community"><span class="nav-icon">◇</span><span>ЖИІ көмегі</span></button>
+    <button data-view="community"><span class="nav-icon">♧</span><span>Қауымдастық</span></button>
+    <button data-view="account"><span class="nav-icon">○</span><span>Кабинет</span></button>
+  </nav>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <header class="drawer-header">
+        <div class="brand">
+          <span class="brand-mark">U</span>
+          <span class="brand-name">USTAZ TІLEGІ</span>
+        </div>
+        <button class="drawer-close" id="closeMenu" aria-label="Жабу">×</button>
+      </header>
+      <button class="drawer-action" data-view="courses">Кіру / Тіркелу</button>
+      <div class="drawer-links">
+        <button data-view="community"><span>♧</span>Қауымдастық <small>Жаңа</small></button>
+        <button data-view="community"><span>◇</span>ЖИІ көмегі <small>Жаңа</small></button>
+        <button data-view="community"><span>♜</span>Олимпиадалар</button>
+        <button data-view="courses"><span>▱</span>Менің курстарым</button>
+        <button data-view="courses"><span>▤</span>Дайын ҚМЖ</button>
+        <button data-view="courses"><span>▧</span>Менің материалдарым</button>
+        <button data-view="community"><span>▶</span>Менің іс-шараларым</button>
+        <button data-view="community"><span>▣</span>Менің байқауларым</button>
+        <button data-view="community"><span>◆</span>Менің турнирлерім</button>
+        <button data-view="community"><span>▤</span>Журнал</button>
+        <button id="openAdminFromDrawer"><span>⚙</span>Әкімші бөлімі</button>
+      </div>
     </div>
-  </footer>
+  </aside>
 
-  <!-- Тапсырыс терезесі -->
-  <dialog class="modal" id="orderModal">
-    <form method="dialog" class="modal-card" id="orderForm">
-      <div class="modal-head">
-        <h3 id="orderTitle">Материалға тапсырыс</h3>
-        <button type="button" class="icon-btn" data-close="orderModal">✕</button>
-      </div>
-      <p class="muted" id="orderMeta"></p>
-      <label>
-        Аты-жөніңіз
-        <input type="text" name="buyerName" required placeholder="Мысалы: А. Омарова" />
-      </label>
-      <label>
-        WhatsApp немесе телефон
-        <input type="tel" name="buyerPhone" required placeholder="+7 777 000 00 00" />
-      </label>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-ghost" data-close="orderModal">Жабу</button>
-        <button type="submit" class="btn btn-primary">Тапсырыс беру</button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- Әкімші бөлімі -->
-  <dialog class="modal" id="loginModal">
-    <form class="modal-card" id="loginForm">
-      <div class="modal-head">
-        <h3>Әкімшіге кіру</h3>
-        <button type="button" class="icon-btn" data-close="loginModal">✕</button>
-      </div>
-      <label>
-        Құпиясөз
-        <input type="password" id="adminPassword" autocomplete="current-password" required />
-      </label>
-      <p class="error-text" id="loginError" role="alert"></p>
-      <div class="modal-actions">
-        <button type="submit" class="btn btn-primary">Кіру</button>
-      </div>
+  <dialog class="modal" id="adminLoginModal">
+    <form class="modal-card" id="adminLoginForm">
+      <div class="modal-head"><h3>Әкімшіге кіру</h3><button type="button" class="icon-button" data-close="adminLoginModal">×</button></div>
+      <label>Құпиясөз<input type="password" id="adminPassword" autocomplete="current-password" required /></label>
+      <p class="error-text" id="loginError"></p>
+      <button type="submit" class="primary-button">Кіру</button>
     </form>
   </dialog>
 
   <dialog class="modal" id="adminModal">
-    <div class="modal-card modal-wide">
+    <div class="modal-card admin-modal-card">
       <div class="modal-head">
         <h3>Әкімші бөлімі</h3>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-ghost" id="logoutAdminBtn">Шығу</button>
-          <button type="button" class="icon-btn" data-close="adminModal">✕</button>
-        </div>
+        <div class="modal-actions"><button type="button" class="text-button" id="logoutAdmin">Шығу</button><button type="button" class="icon-button" data-close="adminModal">×</button></div>
       </div>
-
       <div class="admin-grid">
         <form id="addMaterialForm" class="admin-card">
           <h4>Жаңа материал қосу</h4>
-          <label>
-            Атауы
-            <input type="text" name="title" required placeholder="Мысалы: 5-сынып ҚМЖ жинағы" />
-          </label>
-          <label>
-            Санат
-            <select name="category" id="adminCategorySelect"></select>
-          </label>
-          <label>
-            Бағасы (₸)
-            <input type="number" name="price" min="0" step="100" value="1500" required />
-          </label>
-          <label>
-            Пішімі
-            <select name="format">
-              <option value="PDF + DOC">PDF + DOC</option>
-              <option value="PDF">PDF</option>
-              <option value="DOC">DOC</option>
-            </select>
-          </label>
-          <label>
-            Қысқаша сипаттама
-            <textarea name="description" rows="2" placeholder="Материал не туралы?"></textarea>
-          </label>
-          <button type="submit" class="btn btn-primary">Қосу</button>
+          <label>Атауы<input name="title" required /></label>
+          <label>Санат<select name="category"><option>ҚМЖ және сабақ жоспары</option><option>Тәрбие сағаттары</option><option>Сценарийлер</option><option>Тесттер</option><option>Портфолио</option></select></label>
+          <label>Бағасы (₸)<input name="price" type="number" min="0" value="1500" required /></label>
+          <label>Пішімі<select name="format"><option>PDF + DOC</option><option>PDF</option><option>DOC</option></select></label>
+          <label>Сипаттамасы<textarea name="description" rows="3"></textarea></label>
+          <button type="submit" class="primary-button">Қосу</button>
         </form>
-
         <div class="admin-card">
-          <h4>Kaspi деректері</h4>
-          <form id="kaspiForm" class="stack">
-            <label>
-              Алушы аты
-              <input type="text" name="owner" placeholder="Мысалы: Ұстаз әлемі" />
-            </label>
-            <label>
-              Kaspi нөмірі
-              <input type="text" name="phone" placeholder="+7 700 000 00 00" />
-            </label>
-            <button type="submit" class="btn btn-outline">Сақтау</button>
-          </form>
-
-          <h4 class="mt">Тапсырыстар (<span id="ordersCount">0</span>)</h4>
+          <h4>Жалпы деректер</h4>
+          <div class="stats-row"><span><b id="materialCount">0</b><small>Материал</small></span><span><b id="orderCount">0</b><small>Тапсырыс</small></span></div>
+          <h4>Тапсырыстар</h4>
           <div id="ordersList" class="orders-list"></div>
         </div>
       </div>
     </div>
   </dialog>
 
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand"><span class="brand-mark">U</span><span><b>USTAZ TІLEGІ</b><small>ҒЫЛЫМИ-ӘДІСТЕМЕЛІК ОРТАЛЫҒЫ</small></span></div>
+        <h3>Редакциямен байланыс</h3>
+        <p>+7 (771) 234-55-99<br /><small>Жұмыс кестесі: Дүйсенбі — жұма, 9:00–18:00</small></p>
+        <p>Қазақстан, Алматы, Гоголя 86, 4 этаж, 406 кабинет</p>
+        <p>ustaztilegi@gmail.com</p>
+      </div>
+      <div class="footer-links"><button data-view="courses">Біліктілік арттыру курстары</button><button data-view="community">Қауымдастық</button><button data-view="quiz">Аттестация</button></div>
+    </div>
+  </footer>
+
+  <button class="secret-admin" id="openAdmin" aria-label="Әкімші бөлімі"></button>
   <script src="app.js"></script>
 </body>
 </html>
