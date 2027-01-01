@@ -121,7 +121,11 @@ let materials = (Array.isArray(storedMaterials)
   ? [...storedMaterials, ...SAMPLE_MATERIALS.filter((sample) => !storedMaterials.some((item) => item.id === sample.id))]
   : SAMPLE_MATERIALS).map((material) => ({
     ...material,
-    price: Number(material.price) > 0 ? Number(material.price) : 2500
+    price: String(material.id).startsWith("sample-")
+      ? 0
+      : Number(material.price) > 0
+        ? Number(material.price)
+        : 2500
   }));
 let orders = loadState(STORAGE_KEYS.orders, []);
 let kaspi = loadState(STORAGE_KEYS.kaspi, { owner: "", phone: "", link: "" });
@@ -211,7 +215,9 @@ function renderMaterials() {
   document.getElementById("materialResultsCount").textContent = `${filtered.length} материал табылды`;
   document.getElementById("materialsGrid").innerHTML = filtered.length
     ? filtered.map((material) => {
-      const url = material.downloadUrl && /^https:\/\//i.test(material.downloadUrl) ? material.downloadUrl : "";
+      const configuredUrl = material.downloadUrl && /^https:\/\//i.test(material.downloadUrl) ? material.downloadUrl : "";
+      const detailUrl = /^(sample-|social-)/.test(String(material.id)) ? `material/${encodeURIComponent(material.id)}/` : "";
+      const url = configuredUrl || detailUrl;
       return `
         <article class="material-card">
           <div class="material-card-top"><span class="material-tag">${escapeHTML(material.type || material.format || "Оқу материалы")}</span><span class="material-price">${Number(material.price) > 0 ? `${Number(material.price).toLocaleString("kk-KZ")} ₸` : "Үлгі материал"}</span></div>
