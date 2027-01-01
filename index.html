@@ -137,7 +137,7 @@
         </div>
         <p class="catalog-count" id="materialResultsCount"></p>
         <div class="materials-grid" id="materialsGrid"></div>
-        <p class="catalog-note">Каталогтағы бастапқы жазбалар — үлгі материалдар. Нақты файлдар мен мазмұнды әкімші өз материалдарының сілтемесін қосып жариялайды.</p>
+        <p class="catalog-note">Берілген бағамен көрсетілген материалдар ақылы. Файл немесе толық мазмұнды алу үшін «Материалды сұрату» батырмасын басып, деректеріңізді қалдырыңыз. Әкімші басып шығару үшін каспидың төлем деректерін хабарлайды.</p>
         <section class="payment-panel">
           <div>
             <span class="eyebrow">ТӨЛЕМ ТӘРТІБІ</span>
@@ -153,13 +153,21 @@
       <div class="container">
         <div class="inner-hero">
           <span class="eyebrow">ЖЕКЕ КАБИНЕТ</span>
-          <h1>Кабинетке кіру</h1>
+          <h1>Тіркелу немесе кіру</h1>
         </div>
         <form class="auth-card" id="authForm">
-          <label>Телефон немесе email<input type="text" name="login" autocomplete="username" required placeholder="+7 (__) ___-__-__" /></label>
-          <label>Құпиясөз<input type="password" name="password" autocomplete="current-password" required placeholder="••••••••" /></label>
-          <button type="submit" class="primary-button">Кіру</button>
-          <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+          <p class="auth-description">Телефон нөміріңізді енгізіңіз. SMS-кодты растағаннан кейін аккаунтыңыз ашылады.</p>
+          <label>Аты-жөніңіз<input type="text" name="displayName" autocomplete="name" maxlength="80" required /></label>
+          <label>Телефон нөмірі<input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" required placeholder="+7 (___) ___-__-__" /></label>
+          <button type="submit" class="primary-button" id="sendAuthCode">SMS-код жіберу</button>
+          <div class="auth-code-step" id="authCodeStep" hidden>
+            <label>SMS-код<input type="text" name="verificationCode" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 таңбалы код" /></label>
+            <button type="button" class="primary-button" id="verifyAuthCode">Кодты растау</button>
+            <button type="button" class="text-button" id="changeAuthPhone">Нөмірді өзгерту</button>
+          </div>
+          <button type="button" class="text-button auth-signout" id="signOutAuth" hidden>Аккаунттан шығу</button>
+          <p class="auth-status" id="authStatus" role="status" aria-live="polite">SMS арқылы тіркелу қызметі бапталуда.</p>
+          <div id="recaptcha-container"></div>
         </form>
       </div>
     </section>
@@ -263,5 +271,6 @@
 
   <button class="secret-admin" id="openAdmin" aria-label="Әкімші бөлімі"></button>
   <script src="app.js"></script>
+  <script type="module" src="auth.js"></script>
 </body>
 </html>

@@ -98,9 +98,15 @@ button { cursor: pointer; }
 .community-grid article { min-height: 120px; border: 1px solid var(--line); border-radius: 22px; display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 12px; padding: 22px; }
 .community-icon { width: 58px; height: 58px; border-radius: 18px; background: #eef3ff; display: grid; place-items: center; color: #4b70b7; font-size: 24px; }
 .community-grid p { color: var(--muted); margin: 6px 0 0; }
-.auth-card { max-width: 520px; border: 1px solid var(--line); border-radius: 24px; padding: 28px; display: grid; gap: 18px; }
+.auth-card { max-width: 620px; border: 1px solid var(--line); border-radius: 24px; padding: 28px; display: grid; gap: 18px; }
 .auth-card label { display: grid; gap: 8px; }
-.auth-status { min-height: 20px; margin: 0; color: #64748b; text-align: center; }
+.auth-card input { height: 58px; border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
+.auth-description { margin: 0; color: var(--muted); line-height: 1.5; }
+.auth-code-step { display: grid; gap: 12px; }
+.auth-status { min-height: 20px; margin: 0; color: #64748b; text-align: center; line-height: 1.5; }
+.auth-status.error { color: #b91c1c; }
+.auth-status.success { color: var(--primary); }
+.auth-signout { justify-self: center; }
 .quiz-full h3 { max-width: 700px; } .radio-option { display: block; margin: 12px 0; }
 .bottom-nav { position: fixed; z-index: 25; bottom: 0; left: 0; right: 0; height: 72px; display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(255,255,255,.96); border-top: 1px solid #e5e9f0; box-shadow: 0 -4px 18px rgba(31,57,100,.06); }
 .bottom-nav button { border: 0; background: transparent; color: #39465a; display: grid; place-content: center; gap: 4px; font-size: 14px; }
