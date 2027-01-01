@@ -145,7 +145,7 @@ document.querySelectorAll("[data-view]").forEach((control) => {
 
 function showViewFromHash() {
   const name = window.location.hash.slice(1);
-  if (["home", "materials", "community", "account"].includes(name)) showView(name);
+  if (["home", "materials", "account"].includes(name)) showView(name);
   else showView("home");
 }
 
