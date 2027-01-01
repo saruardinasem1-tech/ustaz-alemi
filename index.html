@@ -179,9 +179,10 @@
           <h1>Кабинетке кіру</h1>
         </div>
         <form class="auth-card" id="authForm">
-          <label>Телефон немесе email<input type="text" required placeholder="+7 (__) ___-__-__" /></label>
-          <label>Құпиясөз<input type="password" required placeholder="••••••••" /></label>
+          <label>Телефон немесе email<input type="text" name="login" autocomplete="username" required placeholder="+7 (__) ___-__-__" /></label>
+          <label>Құпиясөз<input type="password" name="password" autocomplete="current-password" required placeholder="••••••••" /></label>
           <button type="submit" class="primary-button">Кіру</button>
+          <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>

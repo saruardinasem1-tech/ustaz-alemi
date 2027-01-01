@@ -82,7 +82,12 @@ function loadState(key, fallback) {
 }
 
 function saveState(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 const storedMaterials = loadState(STORAGE_KEYS.materials, null);
@@ -116,6 +121,9 @@ function showView(name) {
   }
   closeDrawer();
   window.scrollTo({ top: 0, behavior: "smooth" });
+  if (window.location.hash !== `#${name}`) {
+    window.history.pushState({ view: name }, "", `#${name}`);
+  }
 }
 
 function openDrawer() {
@@ -134,6 +142,15 @@ document.querySelectorAll("[data-view]").forEach((control) => {
     showView(view);
   });
 });
+
+function showViewFromHash() {
+  const name = window.location.hash.slice(1);
+  if (["home", "materials", "community", "account"].includes(name)) showView(name);
+  else showView("home");
+}
+
+window.addEventListener("popstate", showViewFromHash);
+showViewFromHash();
 
 document.getElementById("openMenu").addEventListener("click", openDrawer);
 document.getElementById("closeMenu").addEventListener("click", closeDrawer);
@@ -212,7 +229,8 @@ renderKaspi();
 
 document.getElementById("authForm").addEventListener("submit", (event) => {
   event.preventDefault();
-  alert("Кіру деректері қабылданды.");
+  document.getElementById("authStatus").textContent =
+    "Бұл статикалық нұсқада жеке кабинетке сервер арқылы кіру қосылмаған.";
 });
 
 async function sha256(text) {
@@ -264,17 +282,27 @@ document.getElementById("logoutAdmin").addEventListener("click", () => {
 document.getElementById("addMaterialForm").addEventListener("submit", (event) => {
   event.preventDefault();
   const fd = new FormData(event.target);
+  const title = String(fd.get("title") || "").trim();
+  const audience = String(fd.get("audience") || "").trim();
+  if (!title || !audience) {
+    alert("Атауы мен сынып/аудитория өрістерін толтырыңыз.");
+    return;
+  }
   materials.push({
     id: Date.now(),
-    title: fd.get("title"),
+    title,
     subject: fd.get("subject"),
-    audience: fd.get("audience"),
+    audience,
     price: Number(fd.get("price") || 0),
     format: fd.get("format"),
     description: fd.get("description") || "",
     downloadUrl: fd.get("downloadUrl") || ""
   });
-  saveState(STORAGE_KEYS.materials, materials);
+  if (!saveState(STORAGE_KEYS.materials, materials)) {
+    materials.pop();
+    alert("Материал сақталмады: браузер жады қолжетімсіз.");
+    return;
+  }
   renderMaterials();
   event.target.reset();
   document.getElementById("adminSubjectSelect").value = SUBJECTS[1];
@@ -293,7 +321,10 @@ document.getElementById("kaspiForm").addEventListener("submit", (event) => {
     alert("Kaspi сілтемесі https:// арқылы басталуы керек.");
     return;
   }
-  saveState(STORAGE_KEYS.kaspi, kaspi);
+  if (!saveState(STORAGE_KEYS.kaspi, kaspi)) {
+    alert("Kaspi деректері сақталмады: браузер жады қолжетімсіз.");
+    return;
+  }
   renderKaspi();
   alert("Kaspi деректері осы браузерде сақталды.");
 });
@@ -302,13 +333,23 @@ document.getElementById("orderForm").addEventListener("submit", (event) => {
   event.preventDefault();
   if (!selectedMaterial) return;
   const formData = new FormData(event.target);
+  const buyerName = String(formData.get("buyerName") || "").trim();
+  const buyerPhone = String(formData.get("buyerPhone") || "").trim();
+  if (!buyerName || !buyerPhone) {
+    alert("Аты-жөні мен телефон нөмірін толтырыңыз.");
+    return;
+  }
   orders.push({
     id: Date.now(),
     title: selectedMaterial.title,
-    buyerName: String(formData.get("buyerName") || "").trim(),
-    buyerPhone: String(formData.get("buyerPhone") || "").trim()
+    buyerName,
+    buyerPhone
   });
-  saveState(STORAGE_KEYS.orders, orders);
+  if (!saveState(STORAGE_KEYS.orders, orders)) {
+    orders.pop();
+    alert("Тапсырыс сақталмады: браузер жады қолжетімсіз.");
+    return;
+  }
   event.target.reset();
   document.getElementById("orderModal").close();
   alert(kaspi.owner && kaspi.phone
