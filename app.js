@@ -105,9 +105,12 @@ function saveState(key, value) {
 }
 
 const storedMaterials = loadState(STORAGE_KEYS.materials, null);
-let materials = Array.isArray(storedMaterials)
+let materials = (Array.isArray(storedMaterials)
   ? [...storedMaterials, ...SAMPLE_MATERIALS.filter((sample) => !storedMaterials.some((item) => item.id === sample.id))]
-  : SAMPLE_MATERIALS;
+  : SAMPLE_MATERIALS).map((material) => ({
+    ...material,
+    price: Number(material.price) > 0 ? Number(material.price) : 2500
+  }));
 let orders = loadState(STORAGE_KEYS.orders, []);
 let kaspi = loadState(STORAGE_KEYS.kaspi, { owner: "", phone: "", link: "" });
 let selectedMaterial = null;
