@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saruardinasem1-tech.github.io/ustaz-alemi/sitemap.xml
