@@ -29,6 +29,39 @@ const SUBJECTS = [
 
 const AUDIENCES = ["Барлық сынып", "Мектепке дейінгі топ", "1-4 сынып", "5-6 сынып", "7-9 сынып", "10-11 сынып", "Мұғалімдер"];
 
+const DETAIL_MATERIAL_IDS = new Set([
+  "sample-primary",
+  "sample-kazakh",
+  "sample-kazlit",
+  "sample-russian",
+  "sample-english",
+  "sample-math",
+  "sample-algebra",
+  "sample-kzhistory",
+  "sample-worldhistory",
+  "sample-geography",
+  "sample-biology",
+  "sample-physics",
+  "sample-chemistry",
+  "sample-computer",
+  "sample-nature",
+  "sample-art",
+  "sample-music",
+  "sample-pe",
+  "sample-preschool",
+  "sample-teacher",
+  "social-annual-plan",
+  "social-monthly-plan",
+  "social-passport",
+  "social-class-passport",
+  "social-large-family",
+  "social-incomplete-family",
+  "social-low-income",
+  "social-legal-prevention",
+  "social-internal-register",
+  "social-home-visit-act"
+]);
+
 const SAMPLE_MATERIALS = [
   { id: "pdf-music", title: "Музыка пәні бойынша оқу-әдістемелік материалдар", subject: "Музыка", audience: "Барлық сынып", price: 2500, format: "PDF", description: "Музыка пәніне арналған бағдарламалық және әдістемелік материалдар жинағы.", type: "PDF жинағы" },
   { id: "pdf-mathematics", title: "Математика пәні бойынша оқу-әдістемелік материалдар", subject: "Математика", audience: "Барлық сынып", price: 2500, format: "PDF", description: "Математика пәніне арналған оқыту және практикалық материалдар жинағы.", type: "PDF жинағы" },
@@ -228,7 +261,9 @@ function renderMaterials() {
   document.getElementById("materialsGrid").innerHTML = filtered.length
     ? filtered.map((material) => {
       const configuredUrl = material.downloadUrl && /^https:\/\//i.test(material.downloadUrl) ? material.downloadUrl : "";
-      const detailUrl = /^(sample-|social-)/.test(String(material.id)) ? `material/${encodeURIComponent(material.id)}/` : "";
+      const detailUrl = DETAIL_MATERIAL_IDS.has(String(material.id))
+        ? `material/${encodeURIComponent(material.id)}/`
+        : "";
       const url = configuredUrl || detailUrl;
       return `
         <article class="material-card">
